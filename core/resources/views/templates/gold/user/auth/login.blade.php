@@ -1,0 +1,82 @@
+@php
+    $content = getContent('login.content', true);
+@endphp
+@extends('Template::layouts.app')
+@section('panel')
+    <section class="account bg-img" data-background-image="{{ frontendImage('login', $content->data_values->image ??'', '1235x980') }}">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-8 col-md-10">
+                    <div class="account-form">
+                        <div class="account-form__logo text-center">
+                            <a href="{{ route('home') }}"><img src="{{ siteLogo() }}" alt="@lang('image')"></a>
+                        </div>
+                        <h4 class="account-form__title text-center"> {{ __($content->data_values->title??'') }} </h4>
+
+                        @include('Template::partials.social_login')
+
+                        <form class="verify-gcaptcha" method="POST" action="{{ route('user.login') }}" autocomplete="off">
+                            @csrf
+                            <div class="row gy-3">
+                                <div class="col-12">
+                                    <label for="Username" class="form--label">@lang('Username')</label>
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control form--control" id="Username" name="username" value="{{ old('username') }}" required>
+                                        <span class="input-icon"><i class="far fa-user"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="your-password" class="form--label">@lang('Password')</label>
+                                    <div class="position-relative">
+                                        <input id="your-password" class="form-control form--control" name="password" type="password" required>
+                                        <span class="input-icon"><span class="icon-Lock"></span></span>
+                                        <span class="password-show-hide icon-eye toggle-password icon-eye-off" id="#your-password"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="d-flex flex-wrap justify-content-between">
+                                        <div class="form--check">
+                                            <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                                            <label class="form-check-label" for="remember">@lang('Remember me') </label>
+                                        </div>
+                                        <a href="{{ route('user.password.request') }}" class="forgot-password">@lang('Forgot Password?')</a>
+                                    </div>
+                                </div>
+                                <x-captcha />
+
+                                <div class="col-sm-12">
+                                    <button type="submit" class="btn btn-outline--base w-100"> <span class="text--gradient">@lang('Submit')</span> </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <div class="have-account mt-3">
+                            <p class="have-account__text">@lang('Don\'t have an account?') <a href="{{ route('user.register') }}" class="have-account__link text--gradient fw-bold">@lang('Create Account')</a></p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
+
+@push('script')
+    <script>
+        "use strict";
+
+        function submitUserForm() {
+            var response = grecaptcha.getResponse();
+            if (response.length == 0) {
+                document.getElementById('g-recaptcha-error').innerHTML = `<span style="color:red;">@lang('Captcha field is required.')</span>`;
+                return false;
+            }
+            return true;
+        }
+
+        function verifyCaptcha() {
+            document.getElementById('g-recaptcha-error').innerHTML = '';
+        }
+    </script>
+@endpush

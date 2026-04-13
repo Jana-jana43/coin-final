@@ -1,0 +1,1 @@
+var firebaseConfig = {"apiKey":"AIzaSyD3IPqc1REKxBefcx2qfky5QAIAqX_H8Mc","authDomain":"winngoocoin.firebaseapp.com","projectId":"winngoocoin","storageBucket":"winngoocoin.firebasestorage.app","messagingSenderId":"250625755838","appId":"1:250625755838:web:755cc61252d9961fd2ecef","measurementId":"G-C3S4JQCPCD"}
